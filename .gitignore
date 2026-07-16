@@ -13,16 +13,6 @@ venv/
 env/
 ENV/
 
-# ── Datasets (never versioned - provided by each user via --data-root / --test-root) ──
-audio/
-video/
-Videos/
-split/
-datasets/
-cropped-aligned-faces/
-BAH/
-test_set/
-
 # ── Extracted features (large, regenerable via feature_extraction / test_extraction) ──
 features_extract/
 *.pt
@@ -55,3 +45,11 @@ Thumbs.db
 
 # ── Logs ──────────────────────────────────────────────────────────────────
 *.log
+
+# NOTE: dataset directories (audio/, video/, split/, etc.) are intentionally
+# NOT ignored here. They are never inside this repository - they live in
+# whatever --data-root / --test-root you pass on the command line. Adding
+# generic "audio/" or "video/" patterns here would also match the code
+# folders feature_extraction/audio, feature_extraction/video, etc., which
+# must be tracked. If your dataset ever ends up inside this repo by
+# accident, exclude it by its full path instead.
