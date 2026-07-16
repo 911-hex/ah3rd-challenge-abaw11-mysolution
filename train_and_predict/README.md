@@ -6,6 +6,19 @@ runs an Optuna hyperparameter search, and generates predictions for the
 official private test set in the format required by the challenge
 submission protocol.
 
+## Two ways to get predictions
+
+- **Retrain from scratch** (`main.py`): runs the full Optuna search and
+  training pipeline, then predicts. Use this to reproduce the method
+  end-to-end, or to retrain on different/updated data.
+- **Use the released checkpoint** (`predict_only.py`): this repository
+  includes the final trained checkpoint
+  (`best_model_finale_predict.pt`) and its hyperparameters
+  (`best_params_finale_predict.json`), so predictions can be regenerated
+  directly, in seconds, without retraining - guaranteeing the exact same
+  results as the submitted trial. This is the recommended option if you
+  just want to reproduce the submitted predictions.
+
 ## Architecture
 
 - Per-modality linear projection + sinusoidal positional encoding.
@@ -30,7 +43,10 @@ implementation - only reorganized into modules.
    hyperparameters.
 4. **Final training** with the best hyperparameters (default: up to 100
    epochs, early stopping patience 15).
-5. Save the final checkpoint and `best_params.json`.
+5. Save the final checkpoint and hyperparameters to the paths given by
+   `--checkpoint-path` / `--params-json-path` (this repository commits
+   `best_model_finale_predict.pt` / `best_params_finale_predict.json`
+   as the result of this step - see "Two ways to get predictions" above).
 6. Run inference on the official private test set (loaded from
    `test_extraction/`'s output) and write the submission file.
 
@@ -44,16 +60,19 @@ internal randomness deterministic.
 
 Even with all seeds fixed, PyTorch does not guarantee bit-for-bit
 reproducibility across different GPUs, drivers, or library versions. For
-a submission that must be **exactly** reproducible, the recommended
-approach is:
+this reason, the final trained checkpoint
+(`best_model_finale_predict.pt`) and its hyperparameters
+(`best_params_finale_predict.json`) are committed to this repository:
 
-1. Run `main.py` once to produce `best_model_pe_gmu.pt` and
-   `best_params.json`.
-2. Commit these two files to the repository (or attach them as a GitHub
-   Release asset if the checkpoint is large).
-3. Use `predict_only.py` (see below) to regenerate the submission file
-   from those fixed artifacts - this skips training and Optuna entirely,
-   so predictions are deterministic given the same checkpoint.
+- Use `predict_only.py` (see below) to regenerate the exact submitted
+  predictions from these fixed artifacts - this skips training and
+  Optuna entirely, so predictions are deterministic given the same
+  checkpoint.
+- Alternatively, run `main.py` to retrain from scratch (e.g. on updated
+  data); with the same seed, the Optuna search will select the same
+  hyperparameters, though the final trained weights - and therefore
+  predictions - may differ very slightly from the committed checkpoint
+  on different hardware.
 
 ## Usage
 
@@ -64,17 +83,20 @@ pip install -r requirements.txt
 python main.py --bah-root /path/to/BAH --test-root /path/to/test_set
 ```
 
-### Predict only (from an existing checkpoint)
+### Predict only (from the committed checkpoint - recommended, fastest, exact reproduction)
 
 ```bash
 python predict_only.py \
     --bah-root /path/to/BAH \
     --test-root /path/to/test_set \
-    --checkpoint-path best_model_pe_gmu.pt \
-    --params-json-path best_params.json \
+    --checkpoint-path best_model_finale_predict.pt \
+    --params-json-path best_params_finale_predict.json \
     --with-probabilities \
     --template-order /path/to/official_trial_template.txt
 ```
+
+`best_model_finale_predict.pt` and `best_params_finale_predict.json`
+are committed in this folder - no training required.
 
 `--template-order` is optional but strongly recommended (see
 "Matching the official video order" below). It also works with the full
