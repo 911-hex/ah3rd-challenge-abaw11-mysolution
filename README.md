@@ -125,7 +125,4 @@ See `train_and_predict/README.md` for details.
 _A short paper describing this method will be linked here once submitted,
 per the ABAW11 challenge protocol._
 
-## License
 
-_Add a license here (e.g. MIT) if you intend to make this repository
-public._
