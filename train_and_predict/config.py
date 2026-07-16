@@ -36,6 +36,7 @@ class Config:
     # Submission file naming (ABAW11 protocol: trial-<i>.txt)
     trial_id: int = 0
     with_probabilities: bool = False
+    template_order: str = None
 
     # Global pipeline parameters (identical defaults to the original script)
     device: str = "auto"
@@ -104,6 +105,17 @@ def parse_args() -> Config:
              "(video_id,label only).",
     )
     parser.add_argument(
+        "--template-order", type=str, default=None,
+        help="Path to the organizers' official example/template submission "
+             "file (e.g. downloaded from the ah3rd-challenge-abaw11 "
+             "predictions-submissions repo). If provided, the final "
+             "submission is automatically reordered to match this "
+             "template's video order exactly, as required by the ABAW11 "
+             "protocol ('including the order of videos'). Strongly "
+             "recommended: the local split/test.txt order is NOT "
+             "guaranteed to match the organizers' official order.",
+    )
+    parser.add_argument(
         "--device", type=str, default="auto", choices=["auto", "cuda", "cpu"],
         help="Device to run on.",
     )
@@ -137,6 +149,7 @@ def parse_args() -> Config:
         params_json_path=args.params_json_path,
         trial_id=args.trial_id,
         with_probabilities=args.with_probabilities,
+        template_order=args.template_order,
         device=args.device,
         random_seed=args.random_seed,
         n_trials=args.n_trials,
