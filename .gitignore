@@ -22,8 +22,8 @@ features_extract/
 # Exception: the FINAL trained model checkpoint and its hyperparameters
 # ARE versioned on purpose, so predict_only.py can reproduce the exact
 # submitted results without retraining. See train_and_predict/README.md.
-!train_and_predict/best_model_pe_gmu.pt
-!train_and_predict/best_params.json
+!train_and_predict/best_model_finale_predict.pt
+!train_and_predict/best_params_finale_predict.json
 
 # ── Submissions (regenerable, keep repo clean; commit final trial files manually if needed) ──
 submissions/
