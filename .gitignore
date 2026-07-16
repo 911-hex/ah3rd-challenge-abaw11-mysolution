@@ -1,0 +1,57 @@
+# ── Python ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ── Virtual environments ───────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Datasets (never versioned - provided by each user via --data-root / --test-root) ──
+audio/
+video/
+Videos/
+split/
+datasets/
+cropped-aligned-faces/
+BAH/
+test_set/
+
+# ── Extracted features (large, regenerable via feature_extraction / test_extraction) ──
+features_extract/
+*.pt
+*.pth
+*.ckpt
+
+# Exception: the FINAL trained model checkpoint and its hyperparameters
+# ARE versioned on purpose, so predict_only.py can reproduce the exact
+# submitted results without retraining. See train_and_predict/README.md.
+!train_and_predict/best_model_pe_gmu.pt
+!train_and_predict/best_params.json
+
+# ── Submissions (regenerable, keep repo clean; commit final trial files manually if needed) ──
+submissions/
+
+# ── HuggingFace / model cache ────────────────────────────────────────────
+.cache/
+huggingface/
+
+# ── Optuna ────────────────────────────────────────────────────────────────
+*.db
+*.sqlite3
+
+# ── OS / editor ───────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ── Logs ──────────────────────────────────────────────────────────────────
+*.log

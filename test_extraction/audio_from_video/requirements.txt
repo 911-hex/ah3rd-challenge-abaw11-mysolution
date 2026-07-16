@@ -1,0 +1,5 @@
+# No Python packages required beyond the standard library.
+# This module calls the system "ffmpeg" binary via subprocess.
+# Install ffmpeg separately, e.g.:
+#   Ubuntu/Debian : sudo apt-get install ffmpeg
+#   macOS (brew)  : brew install ffmpeg
