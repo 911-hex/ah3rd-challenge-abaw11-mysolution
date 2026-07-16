@@ -1,0 +1,17 @@
+{
+    "d_model": 256,
+    "num_heads": 1,
+    "ffn_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.277588840461543,
+    "pooling": "mean",
+    "gate_dim": 64,
+    "clf_n_layers": 1,
+    "clf_h_0": 128,
+    "clf_act": "tanh",
+    "clf_drop": 0.22072044942625696,
+    "lr": 0.0005194318955973753,
+    "wd": 5.086500149536624e-06,
+    "grad_clip": 2.3099030046665283,
+    "optimizer": "radam"
+}
