@@ -71,8 +71,14 @@ python predict_only.py \
     --bah-root /path/to/BAH \
     --test-root /path/to/test_set \
     --checkpoint-path best_model_pe_gmu.pt \
-    --params-json-path best_params.json
+    --params-json-path best_params.json \
+    --with-probabilities \
+    --template-order /path/to/official_trial_template.txt
 ```
+
+`--template-order` is optional but strongly recommended (see
+"Matching the official video order" below). It also works with the full
+pipeline (`main.py`), using the same flag.
 
 ## Submission file format
 
@@ -89,6 +95,25 @@ Per the ABAW11 AH Challenge protocol, the file is written to
 Use `--trial-id 0..4` to produce up to 5 trial submissions, as allowed by
 the protocol.
 
+## Matching the official video order
+
+The ABAW11 protocol requires the submission to follow "the order of
+videos" of the organizers' official example/template file (available
+from the
+[predictions-submissions](https://github.com/sbelharbi/ah3rd-challenge-abaw11/tree/main/predictions-submissions)
+repository). The local `split/test.txt` order used during feature
+extraction is **not** guaranteed to match that official order.
+
+Pass `--template-order /path/to/official_trial_template.txt` (to either
+`main.py` or `predict_only.py`) to have the submission automatically
+reordered to match the template exactly before it is written to disk.
+If a video from the template is missing from the predictions, the run
+fails with a clear error rather than silently writing an incomplete or
+misordered file. It is also recommended to validate the final file with
+the organizers'
+[validate_submission.py](https://github.com/sbelharbi/ah3rd-challenge-abaw11/blob/main/validate_submission.py)
+script before submitting.
+
 ## Key CLI arguments
 
 | Argument                | Default                        | Description                                        |
@@ -100,6 +125,7 @@ the protocol.
 | `--params-json-path`     | `./best_params.json`              | Path to save/load the best hyperparameters                     |
 | `--trial-id`             | `0`                                | Submission trial number (0-4)                                    |
 | `--with-probabilities`   | off                                | Also write class probabilities in the submission file              |
+| `--template-order`       | none (local `split/test.txt` order)| Path to the organizers' official template; reorders the submission to match it exactly |
 | `--device`               | `auto`                             | `auto`, `cuda`, or `cpu`                                              |
 | `--random-seed`          | `42`                               | Seed for torch/numpy/Optuna                                           |
 | `--n-trials`             | `50`                               | Number of Optuna trials                                                |
